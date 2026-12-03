@@ -1,0 +1,8 @@
+sendspin:
+  task_stack_in_psram: true
+
+media_source:
+  - platform: sendspin
+    id: sendspin_media_source
+    sample_rate: 48000
+    task_stack_in_psram: true
