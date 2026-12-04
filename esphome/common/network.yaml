@@ -1,0 +1,94 @@
+esphome:
+  on_boot:
+    # Only one interface is enabled per boot, so the W5500 SPI bus is owned by
+    # either the ethernet component or the link monitor, never both.
+    - priority: 205
+      then:
+        - if:
+            condition:
+              lambda: "return id(use_wifi);"
+            then:
+              - wifi.enable:
+              - w5500_link_monitor.start: link_monitor
+            else:
+              - ethernet.enable:
+              - script.execute: eth_boot_connect_check
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/nrwiersma/sonicport
+      ref: init # TODO: Change this back to main once the repo is public
+      path: esphome/components
+    components: [w5500_link_monitor]
+
+# Starts on Wi-Fi so a fresh device can be provisioned over USB. The monitor
+# switches it to Ethernet as soon as a cable is detected, and the choice is
+# restored on later boots.
+globals:
+  - id: use_wifi
+    type: bool
+    restore_value: true
+    initial_value: "true"
+
+network:
+  id: network_component
+  priority:
+    - ethernet
+    - wifi
+
+ethernet:
+  id: eth_component
+  type: W5500
+  interface: spi3
+  enable_on_boot: false
+  clk_pin: GPIO41
+  mosi_pin: GPIO39
+  miso_pin: GPIO40
+  cs_pin: GPIO42
+  interrupt_pin: GPIO38
+  on_disconnect:
+    - globals.set:
+        id: use_wifi
+        value: "true"
+    - lambda: "global_preferences->sync();"
+    - delay: 500ms
+    - button.press: restart_button
+
+w5500_link_monitor:
+  id: link_monitor
+  ethernet_id: eth_component
+  on_link_up:
+    - globals.set:
+        id: use_wifi
+        value: "false"
+    - lambda: "global_preferences->sync();"
+    - delay: 500ms
+    - button.press: restart_button
+
+wifi:
+  id: wifi_component
+  enable_btm: true
+  enable_rrm: true
+  enable_on_boot: false
+  power_save_mode: none
+  use_psram: true
+
+script:
+  - id: eth_boot_connect_check
+    then:
+      - wait_until:
+          condition:
+            ethernet.connected:
+          timeout: 30s
+      - if:
+          condition:
+            not:
+              ethernet.connected:
+          then:
+            - globals.set:
+                id: use_wifi
+                value: "true"
+            - lambda: "global_preferences->sync();"
+            - delay: 500ms
+            - button.press: restart_button

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "SonicPort") (type "KiCad") (uri "${KIPRJMOD}/SonicPort.pretty") (options "") (descr ""))
+)
