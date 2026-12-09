@@ -5,6 +5,8 @@ on:
     branches:
       - main
   pull_request:
+    paths:
+      - esphome/**
   workflow_dispatch:
   release:
     types: [published]
