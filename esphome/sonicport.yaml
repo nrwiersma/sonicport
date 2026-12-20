@@ -1,0 +1,50 @@
+substitutions:
+  name: "sonicport"
+  friendly_name: "SonicPort"
+  log_level: "INFO"
+
+dashboard_import:
+  package_import_url: github://nrwiersma/sonicport/esphome/sonicport.yaml
+  import_full_config: false
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    version: recommended
+    advanced:
+      nvs_encryption:
+        key_id: 0
+    sdkconfig_options:
+      # Moves instructions and read only data from flash into PSRAM on boot.
+      # Both enabled allows instructions to execute while a flash operation is in progress without needing to be placed in IRAM.
+      CONFIG_SPIRAM_RODATA: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
+
+psram:
+  mode: octal
+  speed: 80MHz
+  ignore_not_found: false
+
+packages:
+  base: !include common/base.yaml
+  bluetooth: !include common/bluetooth.yaml
+  network: !include common/network.yaml
+  audio: !include common/audio.yaml
+  sendspin: !include common/sendspin.yaml
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  comment: "PoE amplifier with Sendspin music streaming"
+  name_add_mac_suffix: true
+
+update:
+  - platform: http_request
+    id: update_http_request
+    name: Firmware Update
+    source: https://github.com/nrwiersma/sonicport/releases/latest/download/sonicport.manifest.json
+
+improv_ble:
+  authorizer: none

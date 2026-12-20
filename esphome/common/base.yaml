@@ -1,0 +1,26 @@
+esphome:
+  project:
+    name: nrwiersma.SonicPort
+    version: "0.1.0"
+
+logger:
+  level: ${log_level}
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  id: api_id
+  reboot_timeout: 0s
+
+http_request:
+  verify_ssl: false
+
+ota:
+  - platform: esphome
+  - platform: http_request
+    id: ota_http_request
+
+button:
+  - platform: restart
+    id: restart_button
+    name: Restart
+    entity_category: config
