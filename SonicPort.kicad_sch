@@ -1,0 +1,327 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "410e6156-afea-4cc4-8ece-a31ca98b2e60")
+	(paper "A4")
+	(title_block
+		(title "SonicPort")
+		(company "Nicholas Wiersma")
+	)
+	(lib_symbols)
+	(text "I2S"
+		(exclude_from_sim no)
+		(at 98.044 100.076 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 72 72 72 1)
+			)
+		)
+		(uuid "8ff6fa53-a98e-4999-b4c3-0c090bc613c3")
+	)
+	(text "I2C"
+		(exclude_from_sim no)
+		(at 104.394 100.076 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 72 72 72 1)
+			)
+		)
+		(uuid "b18d182c-3032-4f10-bd71-a0c20614f838")
+	)
+	(polyline
+		(pts
+			(xy 99.06 95.25) (xy 99.06 104.14)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+			(color 72 72 72 1)
+		)
+		(uuid "1b87292c-e96a-4b40-b060-1a8413dbe683")
+	)
+	(polyline
+		(pts
+			(xy 105.41 95.25) (xy 105.41 104.14)
+		)
+		(stroke
+			(width 0)
+			(type dash)
+			(color 72 72 72 1)
+		)
+		(uuid "3580f246-87ac-4d45-bd55-6c9422587eda")
+	)
+	(bus
+		(pts
+			(xy 130.81 68.58) (xy 139.7 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b424f67f-739f-4b2c-abc4-94068d8ff506")
+	)
+	(sheet
+		(at 139.7 63.5)
+		(size 43.18 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(color 255 255 255 1)
+		)
+		(uuid "1bf7b487-c373-4e22-a250-c0c04f6fc19b")
+		(property "Sheetname" "Ethernet"
+			(at 161.544 71.374 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 3 3)
+					(thickness 0.6)
+					(bold yes)
+				)
+			)
+		)
+		(property "Sheetfile" "Ethernet.kicad_sch"
+			(at 139.7 79.3246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LAN{LAN}" input
+			(at 139.7 68.58 180)
+			(uuid "36eb7a48-b529-457f-adf4-602b777b031b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "SonicPort"
+				(path "/410e6156-afea-4cc4-8ece-a31ca98b2e60"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 139.7 104.14)
+		(size 43.18 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(color 255 255 255 1)
+		)
+		(uuid "499c70a2-da22-4d9f-ba7b-bf21af3e2b82")
+		(property "Sheetname" "PoE"
+			(at 160.782 110.998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 3 3)
+					(thickness 0.6)
+					(bold yes)
+				)
+			)
+		)
+		(property "Sheetfile" "PoE.kicad_sch"
+			(at 139.7 117.4246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SonicPort"
+				(path "/410e6156-afea-4cc4-8ece-a31ca98b2e60"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 139.7 82.55)
+		(size 43.18 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(color 255 255 255 1)
+		)
+		(uuid "5c320a71-9833-4ef3-97ec-3f749fe3ecad")
+		(property "Sheetname" "Power"
+			(at 160.528 88.646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 3 3)
+					(thickness 0.6)
+					(bold yes)
+				)
+			)
+		)
+		(property "Sheetfile" "Power.kicad_sch"
+			(at 139.7 95.8346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SonicPort"
+				(path "/410e6156-afea-4cc4-8ece-a31ca98b2e60"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 76.2 63.5)
+		(size 54.61 31.75)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(color 255 255 255 1)
+		)
+		(uuid "60937124-543a-499d-9a93-7584759f87bd")
+		(property "Sheetname" "ESP32"
+			(at 103.632 79.248 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 4 4)
+					(thickness 1)
+					(bold yes)
+				)
+			)
+		)
+		(property "Sheetfile" "ESP32.kicad_sch"
+			(at 76.2 95.8346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LAN{LAN}" input
+			(at 130.81 68.58 0)
+			(uuid "418e048d-fad7-4a04-984b-5f34a82a4d9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "SonicPort"
+				(path "/410e6156-afea-4cc4-8ece-a31ca98b2e60"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 76.2 104.14)
+		(size 54.61 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+			(color 132 132 132 1)
+		)
+		(fill
+			(color 255 255 255 1)
+		)
+		(uuid "c082cc79-acb3-4226-b523-9306672dc34a")
+		(property "Sheetname" "DAC"
+			(at 102.362 120.396 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 4 4)
+					(thickness 1)
+					(bold yes)
+				)
+			)
+		)
+		(property "Sheetfile" "DAC.kicad_sch"
+			(at 76.2 139.0146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "SonicPort"
+				(path "/410e6156-afea-4cc4-8ece-a31ca98b2e60"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
