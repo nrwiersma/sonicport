@@ -14,7 +14,9 @@ audio_dac:
     model: tas5805m
     id: amp
     i2c_id: bus_a
+    address: 0x2F
     enable_pin: GPIO21
+    analog_gain: 0dB
     dac_mode: btl
     mixer_mode: stereo
     volume_max_db: 0dB
@@ -41,16 +43,6 @@ media_player:
         - sendspin_media_source
 
 binary_sensor:
-  - platform: gpio
-    name: Amplifier Fault
-    id: amp_fault_pin
-    device_class: problem
-    entity_category: diagnostic
-    pin:
-      number: GPIO10
-      mode: INPUT_PULLUP
-      inverted: true
-
   - platform: tas58xx
     tas58xx_id: amp
     have_fault:
