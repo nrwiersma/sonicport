@@ -74,6 +74,25 @@ wifi:
   power_save_mode: none
   use_psram: true
 
+api:
+  actions:
+    - action: set_wifi_credentials
+      variables:
+        ssid: string
+        password: string
+      then:
+        - wifi.enable:
+        - wifi.configure:
+            ssid: !lambda "return ssid;"
+            password: !lambda "return password;"
+            save: true
+            timeout: 30s
+        - if:
+            condition:
+              lambda: "return !id(use_wifi);"
+            then:
+              - wifi.disable:
+
 script:
   - id: eth_boot_connect_check
     then:
