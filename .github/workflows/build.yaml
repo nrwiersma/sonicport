@@ -17,7 +17,7 @@ permissions:
 jobs:
   build-firmware:
     name: Build Firmware
-    uses: esphome/workflows/.github/workflows/build.yml@886af25315702719568e5190091c1abbfbfaadb1  # 2026.12.1
+    uses: esphome/workflows/.github/workflows/build.yml@d15f17137d75eb3dd525f0d06ba531f93687bffc  # 2026.12.3
     with:
       files: |
         esphome/sonicport.yaml
@@ -79,6 +79,6 @@ jobs:
     needs:
       - build-firmware
     name: Upload to Release
-    uses: esphome/workflows/.github/workflows/upload-to-gh-release.yml@886af25315702719568e5190091c1abbfbfaadb1  # 2026.12.1
+    uses: esphome/workflows/.github/workflows/upload-to-gh-release.yml@d15f17137d75eb3dd525f0d06ba531f93687bffc  # 2026.12.3
     with:
       version: ${{ github.event.release.tag_name }}
