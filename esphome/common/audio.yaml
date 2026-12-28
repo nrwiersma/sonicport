@@ -19,6 +19,7 @@ audio_dac:
     analog_gain: 0dB
     dac_mode: btl
     mixer_mode: stereo
+    volume_min_db: -60dB
     volume_max_db: 0dB
 
 speaker:

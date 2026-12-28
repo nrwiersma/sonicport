@@ -12,7 +12,9 @@ api:
   reboot_timeout: 0s
 
 http_request:
-  verify_ssl: false
+  timeout: 10s
+  buffer_size_rx: 8192
+  buffer_size_tx: 2048
 
 ota:
   - platform: esphome
