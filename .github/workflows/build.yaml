@@ -24,12 +24,9 @@ jobs:
       - name: Determine version
         id: version
         run: |
-          version="dev-${GITHUB_SHA::7}"
+          version=""
 
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            short_sha="$(echo "${{ github.event.pull_request.head.sha }}" | cut -c1-7)"
-            version="dev-$short_sha"
-          elif [ "${{ github.event_name }}" = "release" ]; then
+          if [ "${{ github.event_name }}" = "release" ]; then
             tag="${{ github.event.release.tag_name }}"
             version="${tag#v}"
           fi
