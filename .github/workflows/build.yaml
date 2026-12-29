@@ -15,7 +15,30 @@ permissions:
   contents: write
 
 jobs:
+  prepare-version:
+    name: Prepare Version
+    runs-on: ubuntu-latest
+    outputs:
+      release-version: ${{ steps.version.outputs.release-version }}
+    steps:
+      - name: Determine version
+        id: version
+        run: |
+          version="dev-${GITHUB_SHA::7}"
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            short_sha="$(echo "${{ github.event.pull_request.head.sha }}" | cut -c1-7)"
+            version="dev-$short_sha"
+          elif [ "${{ github.event_name }}" = "release" ]; then
+            tag="${{ github.event.release.tag_name }}"
+            version="${tag#v}"
+          fi
+
+          echo "release-version=$version" >> "$GITHUB_OUTPUT"
+
   build-firmware:
+    needs:
+      - prepare-version
     name: Build Firmware
     uses: esphome/workflows/.github/workflows/build.yml@d15f17137d75eb3dd525f0d06ba531f93687bffc  # 2026.12.3
     with:
@@ -24,7 +47,7 @@ jobs:
       esphome-version: 2026.11.2
       release-summary: ${{ github.event_name == 'release' && github.event.release.body || '' }}
       release-url: ${{ github.event_name == 'release' && github.event.release.html_url || '' }}
-      release-version: ${{ github.event_name == 'release' && github.event.release.tag_name || '' }}
+      release-version: ${{ github.event_name == 'release' && needs.prepare-version.outputs.release-version || '' }}
 
   comment:
     if: github.event_name == 'pull_request'
