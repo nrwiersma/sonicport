@@ -40,6 +40,9 @@ esphome:
   friendly_name: ${friendly_name}
   comment: "PoE amplifier with Sendspin music streaming"
   name_add_mac_suffix: true
+  project:
+    name: nrwiersma.SonicPort
+    version: dev
 
 update:
   - platform: http_request
